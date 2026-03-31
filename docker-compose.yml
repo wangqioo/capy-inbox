@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  capy-inbox:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - AI_GATEWAY_API_KEY=${AI_GATEWAY_API_KEY}
+    volumes:
+      - ./data/uploads:/app/server/uploads
+      - ./data/db:/app/server/db
+    restart: unless-stopped
